@@ -1,0 +1,46 @@
+<!doctype html>
+<html>
+    <head>
+        <title>Player</title>
+        <link rel="stylesheet" href="main.css" />
+    </head>
+    <body>
+        <svg width="0" height="0">
+            <filter id="goo">
+                <feGaussianBlur
+                    in="SourceGraphic"
+                    stdDeviation="12"
+                    result="blur"
+                />
+                <feColorMatrix
+                    in="blur"
+                    mode="matrix"
+                    values="1 0 0 0 0
+                            0 1 0 0 0
+                            0 0 1 0 0
+                            0 0 0 20 -9"
+                    result="goo"
+                />
+                <feBlend in="SourceGraphic" in2="goo" />
+            </filter>
+        </svg>
+        <div id="stage"></div>
+        <div id="vignette"></div>
+        <audio id="audioE1" crossorigin="anonymous"></audio>
+        <div class="main">
+            <div class="fav-song"></div>
+            <div class="playlist"></div>
+            <div class="player">
+                <div class="music">
+                    <div class="anim-playing"></div>
+                    <div class="music-info">
+                        <h3 class="music-name" id="music-name">test</h3>
+                        <div class="music-bar" id="music-bar">
+                            <div class="actual-bar" id="actual-bar"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </body>
+</html>
